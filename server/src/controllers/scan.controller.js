@@ -1,12 +1,13 @@
-import { PDFParse } from 'pdf-parse';
 import JobRole from '../models/JobRole.js';
 import ResumeScan from '../models/ResumeScan.js';
 import { analyzeResumeWithLLM } from '../services/llm.service.js';
 
 /**
  * Extract plain text from an in-memory PDF Buffer using pdf-parse v2.
+ * Dynamically imported so serverless cold starts don't load pdfjs-dist/canvas unless needed.
  */
 async function extractPdfText(buffer) {
+  const { PDFParse } = await import('pdf-parse');
   const parser = new PDFParse({ data: buffer });
   try {
     const result = await parser.getText();

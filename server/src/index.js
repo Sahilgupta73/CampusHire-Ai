@@ -23,6 +23,15 @@ app.use(
 app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
 
+// Root status endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    service: 'CampusHire AI API',
+    status: 'ok',
+    health: '/api/health',
+  });
+});
+
 // Public health endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
