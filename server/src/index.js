@@ -31,6 +31,17 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Ensure database is connected for serverless invocations
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') return next();
+  try {
+    await connectDB();
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+});
+
 // Day 3 & Day 4 API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
